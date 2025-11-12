@@ -11,8 +11,5 @@
       "src": "/(.*)",
       "dest": "vercel_api.py"
     }
-  ],
-  "env": {
-    "DEDALUS_API_KEY": "@dedalus_api_key"
-  }
+  ]
 }
