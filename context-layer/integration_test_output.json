@@ -1,0 +1,22 @@
+{
+  "meeting_id": "q4_sms_launch_001",
+  "title": "Q4 SMS Feature Launch Planning",
+  "topics": [
+    "Implementation of SMS text message notifications for the mobile app",
+    "Review of the text notifications system",
+    "Discussion on the beta testing strategy for the SMS feature"
+  ],
+  "key_terms": [
+    "SMS",
+    "API",
+    "Twilio"
+  ],
+  "context_summary": "The meeting focused on implementing SMS notifications in the mobile app, reviewing the notification system, and discussing beta testing strategies.",
+  "translation_hints": {
+    "industry": "software development/mobile app user engagement",
+    "formality": "semi-formal",
+    "ambiguous_terms": {
+      "text": "referring specifically to SMS messages"
+    }
+  }
+}
