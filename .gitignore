@@ -1,1 +1,8 @@
 .vercel
+
+# Sensitive files (Google OAuth credentials)
+context-layer/credentials.json
+context-layer/token.json
+credentials.json
+token.json
+.env
