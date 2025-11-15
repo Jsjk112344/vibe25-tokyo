@@ -2,14 +2,27 @@
   "version": 2,
   "builds": [
     {
-      "src": "vercel_api.py", 
+      "src": "api/vercel_api_v2.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
+      "src": "/ui/(.*)",
+      "dest": "/ui/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "vercel_api.py"
+      "dest": "api/vercel_api_v2.py"
     }
-  ]
+  ],
+  "env": {
+    "GOOGLE_CLIENT_ID": "@google_client_id",
+    "GOOGLE_CLIENT_SECRET": "@google_client_secret",
+    "DEDALUS_API_KEY": "@dedalus_api_key",
+    "DATABASE_URL": "@database_url",
+    "ADMIN_SECRET": "@admin_secret",
+    "FLASK_SECRET_KEY": "@flask_secret_key",
+    "OAUTH_REDIRECT_URI": "@oauth_redirect_uri"
+  }
 }

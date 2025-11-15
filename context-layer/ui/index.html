@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Layer API - Test Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔮 Context Layer API</h1>
+                <p class="subtitle">Multi-User Meeting Context Extraction Platform</p>
+            </div>
+            <div class="auth-status" id="authStatus">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="authText">Not Authenticated</span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="auth">🔐 Authentication</button>
+            <button class="tab-button" data-tab="user">👤 User Endpoints</button>
+            <button class="tab-button" data-tab="developer">🔑 Developer API</button>
+            <button class="tab-button" data-tab="admin">⚙️ Admin Panel</button>
+            <button class="tab-button" data-tab="docs">📚 API Docs</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="content">
+            <!-- Authentication Tab -->
+            <section id="auth" class="tab-content active">
+                <div class="card">
+                    <h2>🔐 OAuth Authentication</h2>
+                    <p>Authenticate with Google to access your meetings and calendar data.</p>
+
+                    <div class="form-group">
+                        <label for="apiBaseUrl">API Base URL:</label>
+                        <input type="text" id="apiBaseUrl" value="http://localhost:5000" placeholder="https://your-api.vercel.app">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="btnStartOAuth" class="btn btn-primary">Start OAuth Flow</button>
+                        <button id="btnCheckAuthStatus" class="btn btn-secondary">Check Auth Status</button>
+                    </div>
+
+                    <div id="oauthInstructions" class="info-box" style="display: none;">
+                        <h4>OAuth Flow Instructions:</h4>
+                        <ol>
+                            <li>Click the OAuth URL that will appear below</li>
+                            <li>Authorize with your Google account</li>
+                            <li>Copy the token from the callback response</li>
+                            <li>Paste it in the User Token field</li>
+                        </ol>
+                        <div id="oauthUrl" class="code-block"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userToken">User Token:</label>
+                        <input type="text" id="userToken" placeholder="Paste your user token here">
+                        <button id="btnSaveToken" class="btn btn-sm">Save Token</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apiKey">API Key (for developer endpoints):</label>
+                        <input type="text" id="apiKey" placeholder="ctxl_your_api_key_here">
+                        <button id="btnSaveApiKey" class="btn btn-sm">Save API Key</button>
+                    </div>
+
+                    <div id="authResult" class="result-box"></div>
+                </div>
+            </section>
+
+            <!-- User Endpoints Tab -->
+            <section id="user" class="tab-content">
+                <div class="card">
+                    <h2>👤 User Endpoints (OAuth)</h2>
+                    <p>Access your personal meetings and context data.</p>
+
+                    <!-- Get User Meetings -->
+                    <div class="endpoint-section">
+                        <h3>GET /api/user/meetings</h3>
+                        <p>Fetch your upcoming meetings from Google Calendar.</p>
+
+                        <div class="form-group">
+                            <label for="meetingsLimit">Limit:</label>
+                            <input type="number" id="meetingsLimit" value="10" min="1" max="50">
+                        </div>
+
+                        <button id="btnGetUserMeetings" class="btn btn-primary">Get My Meetings</button>
+
+                        <div id="userMeetingsResult" class="result-box"></div>
+                        <div id="meetingsList" class="meetings-grid"></div>
+                    </div>
+
+                    <!-- Get Meeting Context -->
+                    <div class="endpoint-section">
+                        <h3>GET /api/user/meeting-context/:id</h3>
+                        <p>Get detailed context for a specific meeting.</p>
+
+                        <div class="form-group">
+                            <label for="meetingId">Meeting ID:</label>
+                            <input type="text" id="meetingId" placeholder="Select a meeting above or paste ID">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="enhanceContext">
+                                Enable AI Enhancement
+                            </label>
+                        </div>
+
+                        <button id="btnGetMeetingContext" class="btn btn-primary">Get Meeting Context</button>
+
+                        <div id="meetingContextResult" class="result-box"></div>
+                        <div id="contextDisplay" class="context-display"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Developer API Tab -->
+            <section id="developer" class="tab-content">
+                <div class="card">
+                    <h2>🔑 Developer API (API Key)</h2>
+                    <p>Test endpoints using API key authentication.</p>
+
+                    <!-- Request API Key -->
+                    <div class="endpoint-section">
+                        <h3>POST /api/developer/request-key</h3>
+                        <p>Request a new API key for your application.</p>
+
+                        <div class="form-group">
+                            <label for="devEmail">Developer Email:</label>
+                            <input type="email" id="devEmail" placeholder="developer@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appName">App Name:</label>
+                            <input type="text" id="appName" placeholder="My Translation App">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appDescription">App Description:</label>
+                            <textarea id="appDescription" rows="3" placeholder="Brief description of your app"></textarea>
+                        </div>
+
+                        <button id="btnRequestApiKey" class="btn btn-primary">Request API Key</button>
+
+                        <div id="apiKeyRequestResult" class="result-box"></div>
+                    </div>
+
+                    <!-- Get My API Keys -->
+                    <div class="endpoint-section">
+                        <h3>GET /api/developer/my-keys</h3>
+                        <p>View all your API keys.</p>
+
+                        <button id="btnGetMyKeys" class="btn btn-primary">Get My API Keys</button>
+
+                        <div id="myKeysResult" class="result-box"></div>
+                        <div id="keysList" class="keys-list"></div>
+                    </div>
+
+                    <!-- Test API Key Endpoints -->
+                    <div class="endpoint-section">
+                        <h3>GET /api/meetings (using API Key)</h3>
+                        <p>Test fetching meetings using your API key.</p>
+
+                        <div class="form-group">
+                            <label for="apiMeetingsLimit">Limit:</label>
+                            <input type="number" id="apiMeetingsLimit" value="10" min="1" max="50">
+                        </div>
+
+                        <button id="btnGetApiMeetings" class="btn btn-primary">Get Meetings (API Key)</button>
+
+                        <div id="apiMeetingsResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Panel Tab -->
+            <section id="admin" class="tab-content">
+                <div class="card">
+                    <h2>⚙️ Admin Panel</h2>
+                    <p>Manage API keys and users (requires admin secret).</p>
+
+                    <div class="form-group">
+                        <label for="adminSecret">Admin Secret:</label>
+                        <input type="password" id="adminSecret" placeholder="Your admin secret">
+                        <button id="btnSaveAdminSecret" class="btn btn-sm">Save Secret</button>
+                    </div>
+
+                    <!-- Pending API Keys -->
+                    <div class="endpoint-section">
+                        <h3>GET /api/admin/pending-keys</h3>
+                        <p>View all pending API key requests.</p>
+
+                        <button id="btnGetPendingKeys" class="btn btn-primary">Get Pending Keys</button>
+
+                        <div id="pendingKeysResult" class="result-box"></div>
+                        <div id="pendingKeysList" class="pending-keys-list"></div>
+                    </div>
+
+                    <!-- Approve API Key -->
+                    <div class="endpoint-section">
+                        <h3>POST /api/admin/approve-key/:id</h3>
+                        <p>Approve a pending API key request.</p>
+
+                        <div class="form-group">
+                            <label for="keyIdToApprove">Key ID to Approve:</label>
+                            <input type="text" id="keyIdToApprove" placeholder="key_id_from_pending_list">
+                        </div>
+
+                        <button id="btnApproveKey" class="btn btn-success">Approve Key</button>
+
+                        <div id="approveKeyResult" class="result-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Docs Tab -->
+            <section id="docs" class="tab-content">
+                <div class="card">
+                    <h2>📚 API Documentation</h2>
+                    <p>Quick reference for all API endpoints.</p>
+
+                    <button id="btnGetApiDocs" class="btn btn-primary">Load API Docs</button>
+
+                    <div id="apiDocsResult" class="result-box"></div>
+                    <div id="apiDocsDisplay" class="api-docs"></div>
+                </div>
+
+                <div class="card">
+                    <h2>🏥 Health Check</h2>
+                    <p>Check if the API is running and healthy.</p>
+
+                    <button id="btnHealthCheck" class="btn btn-primary">Check API Health</button>
+
+                    <div id="healthCheckResult" class="result-box"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Context Layer API V2.0 - Multi-User Testing Dashboard</p>
+            <p>Built with ❤️ for API testing</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/api-client.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

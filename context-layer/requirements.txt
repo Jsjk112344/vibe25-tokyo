@@ -7,3 +7,10 @@ google-auth
 google-auth-oauthlib
 google-auth-httplib2
 google-api-python-client
+
+# Database and ORM
+sqlalchemy
+psycopg2-binary
+
+# For production (optional JWT support)
+# pyjwt
