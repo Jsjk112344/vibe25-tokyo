@@ -1,1 +1,83 @@
-.vercel
+# 🔒 Security & Environment Files
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# 🔑 Google API Credentials & Tokens
+credentials.json
+token.json
+client_secret*.json
+
+# 📦 Dependencies & Build Files
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 🚀 Deployment & Platform Files
+.vercel/
+.netlify/
+.now/
+
+# 🔧 IDE & Editor Files  
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 📊 Output & Log Files
+*.log
+*.out
+logs/
+*.sqlite
+*.db
+
+# 🧪 Test & Temporary Files
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.tmp/
+
+# 📋 Generated Analysis Files (keep examples but ignore real data)
+meeting_analysis_*.json
+integration_test_output.json
+
+# 💻 Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 🔄 Version Control
+.git/
+.svn/
